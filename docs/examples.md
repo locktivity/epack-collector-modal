@@ -5,7 +5,7 @@ Counts for the workspace, at the default `trust` level:
 ```yaml
 collectors:
   modal:
-    source: locktivity/epack-collector-modal@^0.1
+    source: locktivity/epack-collector-modal@^0.2
     secrets:
       - MODAL_TOKEN_ID
       - MODAL_TOKEN_SECRET
@@ -18,7 +18,7 @@ At `audit`, each count has its rows beside it:
 ```yaml
 collectors:
   modal:
-    source: locktivity/epack-collector-modal@^0.1
+    source: locktivity/epack-collector-modal@^0.2
     config:
       level: audit
     secrets:

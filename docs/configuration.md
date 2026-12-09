@@ -17,7 +17,7 @@ A Modal API token can do anything its user can, so a Manager's token can also ch
 ```yaml
 collectors:
   modal:
-    source: locktivity/epack-collector-modal@^0.1
+    source: locktivity/epack-collector-modal@^0.2
     config:
       level: audit
     secrets:
