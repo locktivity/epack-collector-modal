@@ -6826,5 +6826,24 @@
     "internal/modal/client.go:238": "func SecretCreatedAt(item *pb.SecretListItem) float64 {",
     "internal/modal/client.go:239": "\treturn createdAt(item)",
     "internal/modal/client.go:240": "}"
-  }
+  },
+  "suites": [
+    {
+      "name": "modal",
+      "operations": [
+        "modal.apps.info.get",
+        "modal.apps.list",
+        "modal.environments.list",
+        "modal.environments.roles.get",
+        "modal.members.list",
+        "modal.proxy_tokens.environments.list",
+        "modal.proxy_tokens.list",
+        "modal.secrets.list",
+        "modal.service_users.list",
+        "modal.token.info"
+      ],
+      "scenarios": 16,
+      "recordings": 1
+    }
+  ]
 }

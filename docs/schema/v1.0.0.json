@@ -7,14 +7,16 @@
   "additionalProperties": false,
   "required": ["schema_version", "collected_at", "collected_at_level", "workspace"],
   "properties": {
-    "schema_version": {"type": "string", "const": "1.0.0", "description": "The version of this schema.", "x-epack-label": "Schema version", "x-epack-summary": "The version of this artifact's format."},
-    "collected_at": {"type": "string", "format": "date-time", "description": "When the collector ran.", "x-epack-label": "Collected at", "x-epack-summary": "When the collection ran."},
+    "schema_version": {"type": "string", "const": "1.0.0", "description": "The version of this schema.", "x-epack-label": "Schema version", "x-epack-summary": "The version of this artifact's format.", "x-epack-kind": "identifier", "x-epack-topic": "context"},
+    "collected_at": {"type": "string", "format": "date-time", "description": "When the collector ran.", "x-epack-label": "Collected at", "x-epack-summary": "When the collection ran.", "x-epack-kind": "date", "x-epack-topic": "context"},
     "collected_at_level": {
       "type": "string",
       "enum": ["trust", "audit", "internal"],
       "description": "The collection level the artifact was made at. audit adds the inventories to trust's counts, and internal adds nothing more.",
       "x-epack-label": "Collection level",
-      "x-epack-summary": "The detail level this artifact was collected at. It is trust, audit, or internal."
+      "x-epack-summary": "The detail level this artifact was collected at. It is trust, audit, or internal.",
+      "x-epack-kind": "enum",
+      "x-epack-topic": "context"
     },
     "workspace": {
       "type": "object",
@@ -24,9 +26,10 @@
       "additionalProperties": false,
       "required": ["id", "name"],
       "properties": {
-        "id": {"type": "string", "description": "The workspace's ID. Left out below the audit level.", "x-epack-label": "Workspace ID", "x-epack-summary": "The workspace's ID.", "x-epack-level": "audit"},
-        "name": {"type": "string", "description": "The workspace's name.", "x-epack-label": "Workspace name", "x-epack-summary": "The workspace's name."}
-      }
+        "id": {"type": "string", "description": "The workspace's ID. Left out below the audit level.", "x-epack-label": "Workspace ID", "x-epack-summary": "The workspace's ID.", "x-epack-level": "audit", "x-epack-kind": "identifier", "x-epack-topic": "context"},
+        "name": {"type": "string", "description": "The workspace's name.", "x-epack-label": "Workspace name", "x-epack-summary": "The workspace's name.", "x-epack-kind": "identifier", "x-epack-topic": "context"}
+      },
+      "x-epack-topic": "context"
     },
     "members": {
       "type": "object",
@@ -43,7 +46,10 @@
           "x-epack-label": "Members",
           "x-epack-summary": "Members of the workspace.",
           "x-epack-method": "Lists the workspace's members and counts each one without a deletion time.",
-          "x-epack-rollup": {"rows": "inventory", "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://modal.com/docs/guide/workspaces"
         },
         "owner_count": {
           "type": "integer",
@@ -52,7 +58,10 @@
           "x-epack-label": "Owners",
           "x-epack-summary": "Members with the Owner role, which has full access to the workspace, including billing.",
           "x-epack-method": "Counts the listed members whose workspace role is Owner.",
-          "x-epack-rollup": {"rows": "inventory", "where": "/role", "equals": "owner", "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "where": "/role", "equals": "owner", "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://modal.com/docs/guide/rbac"
         },
         "manager_count": {
           "type": "integer",
@@ -61,7 +70,10 @@
           "x-epack-label": "Managers",
           "x-epack-summary": "Members with the Manager role, which has the same access as the Owner but cannot change the Owner role.",
           "x-epack-method": "Counts the listed members whose workspace role is Manager.",
-          "x-epack-rollup": {"rows": "inventory", "where": "/role", "equals": "manager", "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "where": "/role", "equals": "manager", "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://modal.com/docs/guide/rbac"
         },
         "member_count": {
           "type": "integer",
@@ -70,7 +82,10 @@
           "x-epack-label": "Members with the Member role",
           "x-epack-summary": "Members with the Member role, who can deploy and manage apps but cannot access billing or workspace settings.",
           "x-epack-method": "Counts the listed members whose workspace role is Member.",
-          "x-epack-rollup": {"rows": "inventory", "where": "/role", "equals": "member", "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "where": "/role", "equals": "member", "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://modal.com/docs/guide/rbac"
         },
         "sign_in": {
           "type": "object",
@@ -87,7 +102,10 @@
               "x-epack-label": "Members signing in with GitHub",
               "x-epack-summary": "Members who sign in with GitHub.",
               "x-epack-method": "Counts the listed members whose identity provider type is GitHub.",
-              "x-epack-rollup": {"rows": "1/inventory", "where": "/sign_in", "equals": "github", "as": "count"}
+              "x-epack-rollup": {"rows": "1/inventory", "where": "/sign_in", "equals": "github", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://modal.com/docs/guide/workspaces"
             },
             "google_count": {
               "type": "integer",
@@ -96,7 +114,10 @@
               "x-epack-label": "Members signing in with Google",
               "x-epack-summary": "Members who sign in with Google.",
               "x-epack-method": "Counts the listed members whose identity provider type is Google OAuth.",
-              "x-epack-rollup": {"rows": "1/inventory", "where": "/sign_in", "equals": "google", "as": "count"}
+              "x-epack-rollup": {"rows": "1/inventory", "where": "/sign_in", "equals": "google", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://modal.com/docs/guide/workspaces"
             },
             "saml_count": {
               "type": "integer",
@@ -105,7 +126,10 @@
               "x-epack-label": "Members signing in with SAML SSO",
               "x-epack-summary": "Members who sign in through SAML SSO.",
               "x-epack-method": "Counts the listed members whose identity provider type is SAML.",
-              "x-epack-rollup": {"rows": "1/inventory", "where": "/sign_in", "equals": "saml", "as": "count"}
+              "x-epack-rollup": {"rows": "1/inventory", "where": "/sign_in", "equals": "saml", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://modal.com/docs/guide/saml-sso"
             },
             "other_count": {
               "type": "integer",
@@ -114,9 +138,14 @@
               "x-epack-label": "Members signing in another way",
               "x-epack-summary": "Members who sign in some other way, or whose sign-in method Modal does not report.",
               "x-epack-method": "Counts the listed members whose identity provider type is missing or is not GitHub, Google OAuth, or SAML.",
-              "x-epack-rollup": {"rows": "1/inventory", "where": "/sign_in", "equals": "other", "as": "count"}
+              "x-epack-rollup": {"rows": "1/inventory", "where": "/sign_in", "equals": "other", "as": "count"},
+              "x-epack-kind": "count",
+              "x-epack-topic": "identity_access",
+              "x-epack-source": "https://modal.com/docs/guide/workspaces"
             }
-          }
+          },
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://modal.com/docs/guide/workspaces"
         },
         "inactive_count": {
           "type": "integer",
@@ -124,9 +153,12 @@
           "description": "Members with no activity in the 90 days before the collector ran, including members who have never been active. The collector's calls count as activity for the member the token belongs to, so that member is never inactive.",
           "x-epack-label": "Inactive members",
           "x-epack-summary": "Members with no activity in the 90 days before the collection ran, including members who have never been active. The collector's calls count as activity for the member who owns the API token, so that member is never inactive.",
-          "x-epack-goal": "lower",
+          "x-epack-goal": "zero",
           "x-epack-method": "Counts the listed members whose last activity time is missing or more than 90 days before the run.",
-          "x-epack-rollup": {"rows": "inventory", "where": "/inactive", "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "where": "/inactive", "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://modal.com/docs/guide/workspaces"
         },
         "inventory": {
           "type": "array",
@@ -139,47 +171,68 @@
             "additionalProperties": false,
             "required": ["name", "email", "role", "sign_in", "joined_at", "last_active_at", "inactive"],
             "properties": {
-              "name": {"type": "string", "description": "The member's display name.", "x-epack-label": "Name", "x-epack-summary": "The member's display name."},
-              "email": {"type": "string", "description": "The member's email address, in lowercase.", "x-epack-label": "Email", "x-epack-summary": "The member's email address, in lowercase."},
+              "name": {"type": "string", "description": "The member's display name.", "x-epack-label": "Name", "x-epack-summary": "The member's display name.", "x-epack-kind": "identifier", "x-epack-topic": "context", "x-epack-source": "https://modal.com/docs/guide/workspaces", "x-epack-personal": true},
+              "email": {"type": "string", "description": "The member's email address, in lowercase.", "x-epack-label": "Email", "x-epack-summary": "The member's email address, in lowercase.", "x-epack-kind": "identifier", "x-epack-topic": "context", "x-epack-source": "https://modal.com/docs/guide/workspaces", "x-epack-personal": true},
               "role": {
                 "type": "string",
                 "enum": ["owner", "manager", "member", "other"],
                 "description": "The member's workspace role. other is a role this version of the collector does not know.",
                 "x-epack-label": "Workspace role",
-                "x-epack-summary": "The member's role in the workspace, such as owner or manager. other covers any other role."
+                "x-epack-summary": "The member's role in the workspace, such as owner or manager. other covers any other role.",
+                "x-epack-kind": "enum",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://modal.com/docs/guide/rbac"
               },
               "sign_in": {
                 "type": "string",
                 "enum": ["github", "google", "saml", "other"],
                 "description": "How the member signs in.",
                 "x-epack-label": "Sign-in method",
-                "x-epack-summary": "How the member signs in, such as github or saml. other covers any other way, and members whose sign-in method Modal does not report."
+                "x-epack-summary": "How the member signs in, such as github or saml. other covers any other way, and members whose sign-in method Modal does not report.",
+                "x-epack-kind": "enum",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://modal.com/docs/guide/workspaces"
               },
               "joined_at": {
                 "type": ["string", "null"],
                 "format": "date-time",
                 "description": "When the member joined the workspace. Null when the API does not say.",
                 "x-epack-label": "Joined",
-                "x-epack-summary": "When the member joined the workspace. Empty when Modal does not report it."
+                "x-epack-summary": "When the member joined the workspace. Empty when Modal does not report it.",
+                "x-epack-kind": "date",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://modal.com/docs/guide/workspaces"
               },
               "last_active_at": {
                 "type": ["string", "null"],
                 "format": "date-time",
                 "description": "When the member was last active. Null for a member who has never been active.",
                 "x-epack-label": "Last active",
-                "x-epack-summary": "When the member was last active. Empty for a member who has never been active."
+                "x-epack-summary": "When the member was last active. Empty for a member who has never been active.",
+                "x-epack-kind": "date",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://modal.com/docs/guide/workspaces"
               },
               "inactive": {
                 "type": "boolean",
                 "description": "Whether the member had no activity in the 90 days before the collector ran, or has never been active.",
                 "x-epack-label": "Inactive",
                 "x-epack-summary": "Whether the member had no activity in the 90 days before the collection ran, or has never been active.",
-                "x-epack-goal": false
+                "x-epack-goal": false,
+                "x-epack-kind": "status",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://modal.com/docs/guide/workspaces",
+                "x-epack-on": "Inactive",
+                "x-epack-off": "Active"
               }
             }
-          }
+          },
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://modal.com/docs/guide/workspaces"
         }
-      }
+      },
+      "x-epack-topic": "identity_access",
+      "x-epack-source": "https://modal.com/docs/guide/workspaces"
     },
     "environments": {
       "type": "object",
@@ -196,7 +249,10 @@
           "x-epack-label": "Environments",
           "x-epack-summary": "Environments the API token can see.",
           "x-epack-method": "Lists the environments the token can see and counts them.",
-          "x-epack-rollup": {"rows": "inventory", "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://modal.com/docs/guide/environments"
         },
         "restricted_count": {
           "type": "integer",
@@ -205,7 +261,10 @@
           "x-epack-label": "Restricted environments",
           "x-epack-summary": "Environments with restricted access. In a restricted environment, members other than the Owner and Managers get its default member role unless they hold a role of their own.",
           "x-epack-method": "Counts the listed environments that have restricted access, from each one's is_managed flag.",
-          "x-epack-rollup": {"rows": "inventory", "where": "/restricted", "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "where": "/restricted", "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://modal.com/docs/guide/rbac"
         },
         "inventory": {
           "type": "array",
@@ -218,29 +277,40 @@
             "additionalProperties": false,
             "required": ["name", "default", "restricted", "created_at", "default_member_role", "blocks_unauthenticated", "roles"],
             "properties": {
-              "name": {"type": "string", "description": "The environment's name.", "x-epack-label": "Environment", "x-epack-summary": "The environment's name."},
-              "default": {"type": "boolean", "description": "Whether this is the workspace's default environment.", "x-epack-label": "Default environment", "x-epack-summary": "Whether this is the workspace's default environment."},
-              "restricted": {"type": "boolean", "description": "Whether only members and service users with a role in the environment can use it.", "x-epack-label": "Restricted", "x-epack-summary": "Whether access to the environment is restricted. In a restricted environment, members other than the Owner and Managers get its default member role unless they hold a role of their own."},
+              "name": {"type": "string", "description": "The environment's name.", "x-epack-label": "Environment", "x-epack-summary": "The environment's name.", "x-epack-kind": "identifier", "x-epack-topic": "context", "x-epack-source": "https://modal.com/docs/guide/environments"},
+              "default": {"type": "boolean", "description": "Whether this is the workspace's default environment.", "x-epack-label": "Default environment", "x-epack-summary": "Whether this is the workspace's default environment.", "x-epack-kind": "status", "x-epack-topic": "context", "x-epack-source": "https://modal.com/docs/guide/environments", "x-epack-on": "Default", "x-epack-off": "Not default"},
+              "restricted": {"type": "boolean", "description": "Whether only members and service users with a role in the environment can use it.", "x-epack-label": "Restricted", "x-epack-summary": "Whether access to the environment is restricted. In a restricted environment, members other than the Owner and Managers get its default member role unless they hold a role of their own.", "x-epack-kind": "status", "x-epack-topic": "identity_access", "x-epack-source": "https://modal.com/docs/guide/rbac", "x-epack-on": "Restricted", "x-epack-off": "Not restricted"},
               "created_at": {
                 "type": ["string", "null"],
                 "format": "date-time",
                 "description": "When the environment was created. Null when the API does not say.",
                 "x-epack-label": "Created",
-                "x-epack-summary": "When the environment was created. Empty when Modal does not report it."
+                "x-epack-summary": "When the environment was created. Empty when Modal does not report it.",
+                "x-epack-kind": "date",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://modal.com/docs/guide/environments"
               },
               "default_member_role": {
                 "type": ["string", "null"],
                 "enum": ["contributor", "viewer", "no_access", "modal_observer", "other", null],
                 "description": "The role a member gets in a restricted environment when they hold no role of their own. other is a role this version of the collector does not know. Null when Modal reports none.",
                 "x-epack-label": "Default member role",
-                "x-epack-summary": "The role a member gets in a restricted environment when they hold no role of their own, such as viewer or no_access. other covers any other role. Empty when Modal reports none."
+                "x-epack-summary": "The role a member gets in a restricted environment when they hold no role of their own, such as viewer or no_access. other covers any other role. Empty when Modal reports none.",
+                "x-epack-kind": "enum",
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://modal.com/docs/guide/rbac"
               },
               "blocks_unauthenticated": {
                 "type": ["boolean", "null"],
                 "description": "Whether the environment rejects new web endpoints, servers, and tunnels that anyone can call without authentication.",
                 "x-epack-label": "Blocks unauthenticated endpoints",
                 "x-epack-summary": "Whether new web endpoints, servers, and tunnels that need no authentication are blocked in the environment. Empty when the environment follows the workspace default, which Modal does not report.",
-                "x-epack-null": "The environment has no setting of its own, so it follows the workspace default, which the API does not report"
+                "x-epack-null": "The environment has no setting of its own, so it follows the workspace default, which the API does not report",
+                "x-epack-kind": "status",
+                "x-epack-topic": "network_security",
+                "x-epack-source": "https://modal.com/docs/guide/webhook-proxy-auth",
+                "x-epack-on": "Blocks",
+                "x-epack-off": "Allows"
               },
               "roles": {
                 "type": ["array", "null"],
@@ -252,16 +322,22 @@
                   "additionalProperties": false,
                   "required": ["principal", "kind", "role"],
                   "properties": {
-                    "principal": {"type": "string", "description": "The member's email address, or the service user's name.", "x-epack-label": "Holder", "x-epack-summary": "The member's email address, or the service user's name."},
-                    "kind": {"type": "string", "enum": ["member", "service_user"], "description": "Whether the role belongs to a member or a service user.", "x-epack-label": "Holder type", "x-epack-summary": "Whether the holder is a member or a service user."},
-                    "role": {"type": "string", "description": "The role, such as contributor or viewer, or the name of a custom role.", "x-epack-label": "Role", "x-epack-summary": "The role in the environment, such as contributor or viewer, or the name of a custom role."}
+                    "principal": {"type": "string", "description": "The member's email address, or the service user's name.", "x-epack-label": "Holder", "x-epack-summary": "The member's email address, or the service user's name.", "x-epack-kind": "identifier", "x-epack-topic": "context", "x-epack-source": "https://modal.com/docs/guide/rbac"},
+                    "kind": {"type": "string", "enum": ["member", "service_user"], "description": "Whether the role belongs to a member or a service user.", "x-epack-label": "Holder type", "x-epack-summary": "Whether the holder is a member or a service user.", "x-epack-kind": "enum", "x-epack-topic": "context", "x-epack-source": "https://modal.com/docs/guide/rbac"},
+                    "role": {"type": "string", "description": "The role, such as contributor or viewer, or the name of a custom role.", "x-epack-label": "Role", "x-epack-summary": "The role in the environment, such as contributor or viewer, or the name of a custom role.", "x-epack-kind": "identifier", "x-epack-topic": "identity_access", "x-epack-source": "https://modal.com/docs/guide/rbac"}
                   }
-                }
+                },
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://modal.com/docs/guide/rbac"
               }
             }
-          }
+          },
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://modal.com/docs/guide/environments"
         }
-      }
+      },
+      "x-epack-topic": "identity_access",
+      "x-epack-source": "https://modal.com/docs/guide/environments"
     },
     "service_users": {
       "type": "object",
@@ -278,7 +354,10 @@
           "x-epack-label": "Service users",
           "x-epack-summary": "Service users in the workspace.",
           "x-epack-method": "Lists the workspace's service users and counts them.",
-          "x-epack-rollup": {"rows": "inventory", "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://modal.com/docs/guide/service-users"
         },
         "never_used_count": {
           "type": "integer",
@@ -286,9 +365,12 @@
           "description": "Service users that have never been used.",
           "x-epack-label": "Unused service users",
           "x-epack-summary": "Service users that have never been used.",
-          "x-epack-goal": "lower",
+          "x-epack-goal": "zero",
           "x-epack-method": "Counts the listed service users that have no last-used time.",
-          "x-epack-rollup": {"rows": "inventory", "where": "/never_used", "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "where": "/never_used", "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://modal.com/docs/guide/service-users"
         },
         "inventory": {
           "type": "array",
@@ -301,27 +383,37 @@
             "additionalProperties": false,
             "required": ["name", "created_by", "created_at", "last_used_at", "never_used"],
             "properties": {
-              "name": {"type": "string", "description": "The service user's name.", "x-epack-label": "Service user", "x-epack-summary": "The service user's name."},
-              "created_by": {"type": ["string", "null"], "description": "Who created the service user. Null when the API does not say.", "x-epack-label": "Created by", "x-epack-summary": "Who created the service user. Empty when Modal does not report it."},
+              "name": {"type": "string", "description": "The service user's name.", "x-epack-label": "Service user", "x-epack-summary": "The service user's name.", "x-epack-kind": "identifier", "x-epack-topic": "context", "x-epack-source": "https://modal.com/docs/guide/service-users"},
+              "created_by": {"type": ["string", "null"], "description": "Who created the service user. Null when the API does not say.", "x-epack-label": "Created by", "x-epack-summary": "Who created the service user. Empty when Modal does not report it.", "x-epack-kind": "identifier", "x-epack-topic": "context", "x-epack-source": "https://modal.com/docs/guide/service-users"},
               "created_at": {
                 "type": ["string", "null"],
                 "format": "date-time",
                 "description": "When the service user was created. Null when the API does not say.",
                 "x-epack-label": "Created",
-                "x-epack-summary": "When the service user was created. Empty when Modal does not report it."
+                "x-epack-summary": "When the service user was created. Empty when Modal does not report it.",
+                "x-epack-kind": "date",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://modal.com/docs/guide/service-users"
               },
               "last_used_at": {
                 "type": ["string", "null"],
                 "format": "date-time",
                 "description": "When the service user was last used. Null for one that has never been used.",
                 "x-epack-label": "Last used",
-                "x-epack-summary": "When the service user was last used. Empty for one that has never been used."
+                "x-epack-summary": "When the service user was last used. Empty for one that has never been used.",
+                "x-epack-kind": "date",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://modal.com/docs/guide/service-users"
               },
-              "never_used": {"type": "boolean", "description": "Whether the service user has never been used.", "x-epack-label": "Never used", "x-epack-summary": "Whether the service user has never been used.", "x-epack-goal": false}
+              "never_used": {"type": "boolean", "description": "Whether the service user has never been used.", "x-epack-label": "Never used", "x-epack-summary": "Whether the service user has never been used.", "x-epack-goal": false, "x-epack-kind": "status", "x-epack-topic": "identity_access", "x-epack-source": "https://modal.com/docs/guide/service-users", "x-epack-on": "Never used", "x-epack-off": "Used"}
             }
-          }
+          },
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://modal.com/docs/guide/service-users"
         }
-      }
+      },
+      "x-epack-topic": "identity_access",
+      "x-epack-source": "https://modal.com/docs/guide/service-users"
     },
     "proxy_auth_tokens": {
       "type": "object",
@@ -338,7 +430,10 @@
           "x-epack-label": "Proxy auth tokens",
           "x-epack-summary": "Proxy auth tokens in the workspace.",
           "x-epack-method": "Lists the workspace's proxy auth tokens and counts them.",
-          "x-epack-rollup": {"rows": "inventory", "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://modal.com/docs/guide/webhook-proxy-auth"
         },
         "unscoped_count": {
           "type": "integer",
@@ -346,9 +441,12 @@
           "description": "Tokens that work in every environment.",
           "x-epack-label": "Tokens for every environment",
           "x-epack-summary": "Proxy auth tokens that work in every environment.",
-          "x-epack-goal": "lower",
+          "x-epack-goal": "zero",
           "x-epack-method": "Counts the listed proxy auth tokens whose scoped flag is not set.",
-          "x-epack-rollup": {"rows": "inventory", "where": "/scoped", "equals": false, "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "where": "/scoped", "equals": false, "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://modal.com/docs/guide/webhook-proxy-auth"
         },
         "inventory": {
           "type": "array",
@@ -361,27 +459,36 @@
             "additionalProperties": false,
             "required": ["name", "created_by", "created_at", "scoped", "environments"],
             "properties": {
-              "name": {"type": "string", "description": "The token's name.", "x-epack-label": "Token", "x-epack-summary": "The token's name."},
-              "created_by": {"type": ["string", "null"], "description": "Who created the token. Null when the API does not say.", "x-epack-label": "Created by", "x-epack-summary": "Who created the token. Empty when Modal does not report it."},
+              "name": {"type": "string", "description": "The token's name.", "x-epack-label": "Token", "x-epack-summary": "The token's name.", "x-epack-kind": "identifier", "x-epack-topic": "context", "x-epack-source": "https://modal.com/docs/guide/webhook-proxy-auth"},
+              "created_by": {"type": ["string", "null"], "description": "Who created the token. Null when the API does not say.", "x-epack-label": "Created by", "x-epack-summary": "Who created the token. Empty when Modal does not report it.", "x-epack-kind": "identifier", "x-epack-topic": "context", "x-epack-source": "https://modal.com/docs/guide/webhook-proxy-auth"},
               "created_at": {
                 "type": ["string", "null"],
                 "format": "date-time",
                 "description": "When the token was created. Null when the API does not say.",
                 "x-epack-label": "Created",
-                "x-epack-summary": "When the token was created. Empty when Modal does not report it."
+                "x-epack-summary": "When the token was created. Empty when Modal does not report it.",
+                "x-epack-kind": "date",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://modal.com/docs/guide/webhook-proxy-auth"
               },
-              "scoped": {"type": "boolean", "description": "Whether the token works only in the environments it lists.", "x-epack-label": "Scoped", "x-epack-summary": "Whether the token works only in the environments it is scoped to."},
+              "scoped": {"type": "boolean", "description": "Whether the token works only in the environments it lists.", "x-epack-label": "Scoped", "x-epack-summary": "Whether the token works only in the environments it is scoped to.", "x-epack-kind": "status", "x-epack-topic": "identity_access", "x-epack-source": "https://modal.com/docs/guide/webhook-proxy-auth", "x-epack-on": "Scoped", "x-epack-off": "Every environment"},
               "environments": {
                 "type": ["array", "null"],
                 "description": "The environments a scoped token works in, sorted. Null for a token that is not scoped.",
                 "x-epack-label": "Environments",
                 "x-epack-summary": "The environments a scoped token works in. Empty for a token that works in every environment.",
-                "items": {"type": "string"}
+                "items": {"type": "string", "x-epack-kind": "identifier"},
+                "x-epack-topic": "identity_access",
+                "x-epack-source": "https://modal.com/docs/guide/webhook-proxy-auth"
               }
             }
-          }
+          },
+          "x-epack-topic": "identity_access",
+          "x-epack-source": "https://modal.com/docs/guide/webhook-proxy-auth"
         }
-      }
+      },
+      "x-epack-topic": "identity_access",
+      "x-epack-source": "https://modal.com/docs/guide/webhook-proxy-auth"
     },
     "secrets": {
       "type": "object",
@@ -398,7 +505,10 @@
           "x-epack-label": "Secrets",
           "x-epack-summary": "Secrets across the environments the API token can see.",
           "x-epack-method": "Lists the secrets in each environment the token can see and counts them.",
-          "x-epack-rollup": {"rows": "inventory", "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "data_protection",
+          "x-epack-source": "https://modal.com/docs/guide/secrets"
         },
         "never_used_count": {
           "type": "integer",
@@ -406,9 +516,12 @@
           "description": "Secrets that have never been used.",
           "x-epack-label": "Unused secrets",
           "x-epack-summary": "Secrets that have never been used.",
-          "x-epack-goal": "lower",
+          "x-epack-goal": "zero",
           "x-epack-method": "Counts the listed secrets that have no last-used time.",
-          "x-epack-rollup": {"rows": "inventory", "where": "/never_used", "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "where": "/never_used", "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "data_protection",
+          "x-epack-source": "https://modal.com/docs/guide/secrets"
         },
         "inventory": {
           "type": "array",
@@ -421,35 +534,47 @@
             "additionalProperties": false,
             "required": ["name", "environment", "created_by", "created_at", "last_used_at", "never_used", "keys"],
             "properties": {
-              "name": {"type": "string", "description": "The secret's name.", "x-epack-label": "Secret", "x-epack-summary": "The secret's name."},
-              "environment": {"type": "string", "description": "The environment the secret belongs to.", "x-epack-label": "Environment", "x-epack-summary": "The environment the secret belongs to."},
-              "created_by": {"type": ["string", "null"], "description": "Who created the secret. Null when the API does not say.", "x-epack-label": "Created by", "x-epack-summary": "Who created the secret. Empty when Modal does not report it."},
+              "name": {"type": "string", "description": "The secret's name.", "x-epack-label": "Secret", "x-epack-summary": "The secret's name.", "x-epack-kind": "identifier", "x-epack-topic": "context", "x-epack-source": "https://modal.com/docs/guide/secrets"},
+              "environment": {"type": "string", "description": "The environment the secret belongs to.", "x-epack-label": "Environment", "x-epack-summary": "The environment the secret belongs to.", "x-epack-kind": "identifier", "x-epack-topic": "context", "x-epack-source": "https://modal.com/docs/guide/environments"},
+              "created_by": {"type": ["string", "null"], "description": "Who created the secret. Null when the API does not say.", "x-epack-label": "Created by", "x-epack-summary": "Who created the secret. Empty when Modal does not report it.", "x-epack-kind": "identifier", "x-epack-topic": "context", "x-epack-source": "https://modal.com/docs/guide/secrets"},
               "created_at": {
                 "type": ["string", "null"],
                 "format": "date-time",
                 "description": "When the secret was created. Null when the API does not say.",
                 "x-epack-label": "Created",
-                "x-epack-summary": "When the secret was created. Empty when Modal does not report it."
+                "x-epack-summary": "When the secret was created. Empty when Modal does not report it.",
+                "x-epack-kind": "date",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://modal.com/docs/guide/secrets"
               },
               "last_used_at": {
                 "type": ["string", "null"],
                 "format": "date-time",
                 "description": "When the secret was last used. Null for one that has never been used.",
                 "x-epack-label": "Last used",
-                "x-epack-summary": "When the secret was last used. Empty for one that has never been used."
+                "x-epack-summary": "When the secret was last used. Empty for one that has never been used.",
+                "x-epack-kind": "date",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://modal.com/docs/guide/secrets"
               },
-              "never_used": {"type": "boolean", "description": "Whether the secret has never been used.", "x-epack-label": "Never used", "x-epack-summary": "Whether the secret has never been used.", "x-epack-goal": false},
+              "never_used": {"type": "boolean", "description": "Whether the secret has never been used.", "x-epack-label": "Never used", "x-epack-summary": "Whether the secret has never been used.", "x-epack-goal": false, "x-epack-kind": "status", "x-epack-topic": "data_protection", "x-epack-source": "https://modal.com/docs/guide/secrets", "x-epack-on": "Never used", "x-epack-off": "Used"},
               "keys": {
                 "type": "array",
                 "description": "The names of the secret's keys, sorted. The collector never reads their values.",
                 "x-epack-label": "Key names",
                 "x-epack-summary": "The names of the secret's keys, sorted. Their values are never read.",
-                "items": {"type": "string"}
+                "items": {"type": "string", "x-epack-kind": "identifier"},
+                "x-epack-topic": "context",
+                "x-epack-source": "https://modal.com/docs/guide/secrets"
               }
             }
-          }
+          },
+          "x-epack-topic": "data_protection",
+          "x-epack-source": "https://modal.com/docs/guide/secrets"
         }
-      }
+      },
+      "x-epack-topic": "data_protection",
+      "x-epack-source": "https://modal.com/docs/guide/secrets"
     },
     "apps": {
       "type": "object",
@@ -466,7 +591,10 @@
           "x-epack-label": "Deployed apps",
           "x-epack-summary": "Apps that are deployed.",
           "x-epack-method": "Lists the apps in each environment the token can see and counts the ones in the deployed state.",
-          "x-epack-rollup": {"rows": "inventory", "where": "/state", "equals": "deployed", "as": "count"}
+          "x-epack-rollup": {"rows": "inventory", "where": "/state", "equals": "deployed", "as": "count"},
+          "x-epack-kind": "count",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://modal.com/docs/guide/apps"
         },
         "web_endpoint_count": {
           "type": "integer",
@@ -474,7 +602,10 @@
           "description": "Functions of deployed apps that serve web requests.",
           "x-epack-label": "Web endpoints",
           "x-epack-summary": "Functions of deployed apps that serve web requests.",
-          "x-epack-method": "Reads the function summaries of each deployed app and counts the web functions."
+          "x-epack-method": "Reads the function summaries of each deployed app and counts the web functions.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "network_security",
+          "x-epack-source": "https://modal.com/docs/guide/webhooks"
         },
         "unauthenticated_endpoint_count": {
           "type": "integer",
@@ -482,8 +613,11 @@
           "description": "Of those, the ones anyone with the URL can call, with no proxy auth token.",
           "x-epack-label": "Endpoints without proxy auth",
           "x-epack-summary": "Web endpoints of deployed apps that anyone with the URL can call, with no proxy auth token.",
-          "x-epack-goal": "lower",
-          "x-epack-method": "Reads the function summaries of each deployed app and counts the web functions that do not set requires_proxy_auth."
+          "x-epack-goal": "zero",
+          "x-epack-method": "Reads the function summaries of each deployed app and counts the web functions that do not set requires_proxy_auth.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "network_security",
+          "x-epack-source": "https://modal.com/docs/guide/webhook-proxy-auth"
         },
         "scheduled_function_count": {
           "type": "integer",
@@ -491,7 +625,10 @@
           "description": "Functions of deployed apps that run on a schedule.",
           "x-epack-label": "Scheduled functions",
           "x-epack-summary": "Functions of deployed apps that run on a schedule.",
-          "x-epack-method": "Reads the function summaries of each deployed app and counts the functions with a schedule."
+          "x-epack-method": "Reads the function summaries of each deployed app and counts the functions with a schedule.",
+          "x-epack-kind": "count",
+          "x-epack-topic": "context",
+          "x-epack-source": "https://modal.com/docs/guide/cron"
         },
         "inventory": {
           "type": "array",
@@ -504,21 +641,27 @@
             "additionalProperties": false,
             "required": ["name", "environment", "state", "created_at", "web_endpoints", "unauthenticated_endpoints", "scheduled_functions"],
             "properties": {
-              "name": {"type": "string", "description": "The app's name.", "x-epack-label": "App", "x-epack-summary": "The app's name."},
-              "environment": {"type": "string", "description": "The environment the app belongs to.", "x-epack-label": "Environment", "x-epack-summary": "The environment the app belongs to."},
+              "name": {"type": "string", "description": "The app's name.", "x-epack-label": "App", "x-epack-summary": "The app's name.", "x-epack-kind": "identifier", "x-epack-topic": "context", "x-epack-source": "https://modal.com/docs/guide/apps"},
+              "environment": {"type": "string", "description": "The environment the app belongs to.", "x-epack-label": "Environment", "x-epack-summary": "The environment the app belongs to.", "x-epack-kind": "identifier", "x-epack-topic": "context", "x-epack-source": "https://modal.com/docs/guide/environments"},
               "state": {
                 "type": "string",
                 "enum": ["deployed", "ephemeral", "detached", "stopping", "stopped", "initializing", "disabled", "other"],
                 "description": "The app's state. other is a state this version of the collector does not know.",
                 "x-epack-label": "State",
-                "x-epack-summary": "The app's state, such as deployed or stopped. other covers any other state."
+                "x-epack-summary": "The app's state, such as deployed or stopped. other covers any other state.",
+                "x-epack-kind": "enum",
+                "x-epack-topic": "network_security",
+                "x-epack-source": "https://modal.com/docs/guide/apps"
               },
               "created_at": {
                 "type": ["string", "null"],
                 "format": "date-time",
                 "description": "When the app was created. Null when the API does not say.",
                 "x-epack-label": "Created",
-                "x-epack-summary": "When the app was created. Empty when Modal does not report it."
+                "x-epack-summary": "When the app was created. Empty when Modal does not report it.",
+                "x-epack-kind": "date",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://modal.com/docs/guide/apps"
               },
               "web_endpoints": {
                 "type": ["integer", "null"],
@@ -526,7 +669,10 @@
                 "description": "The app's functions that serve web requests.",
                 "x-epack-label": "Web endpoints",
                 "x-epack-summary": "The app's functions that serve web requests. Empty when the app is not deployed, since only a deployed app's functions are read.",
-                "x-epack-null": "The app is not deployed, and the collector reads the functions of deployed apps only"
+                "x-epack-null": "The app is not deployed, and the collector reads the functions of deployed apps only",
+                "x-epack-kind": "count",
+                "x-epack-topic": "network_security",
+                "x-epack-source": "https://modal.com/docs/guide/webhooks"
               },
               "unauthenticated_endpoints": {
                 "type": ["integer", "null"],
@@ -534,8 +680,11 @@
                 "description": "Of those, the ones anyone with the URL can call, with no proxy auth token.",
                 "x-epack-label": "Endpoints without proxy auth",
                 "x-epack-summary": "The app's web endpoints that anyone with the URL can call, with no proxy auth token. Empty when the app is not deployed.",
-                "x-epack-goal": "lower",
-                "x-epack-null": "The app is not deployed, and the collector reads the functions of deployed apps only"
+                "x-epack-goal": "zero",
+                "x-epack-null": "The app is not deployed, and the collector reads the functions of deployed apps only",
+                "x-epack-kind": "count",
+                "x-epack-topic": "network_security",
+                "x-epack-source": "https://modal.com/docs/guide/webhook-proxy-auth"
               },
               "scheduled_functions": {
                 "type": ["integer", "null"],
@@ -543,12 +692,19 @@
                 "description": "The app's functions that run on a schedule.",
                 "x-epack-label": "Scheduled functions",
                 "x-epack-summary": "The app's functions that run on a schedule. Empty when the app is not deployed.",
-                "x-epack-null": "The app is not deployed, and the collector reads the functions of deployed apps only"
+                "x-epack-null": "The app is not deployed, and the collector reads the functions of deployed apps only",
+                "x-epack-kind": "count",
+                "x-epack-topic": "context",
+                "x-epack-source": "https://modal.com/docs/guide/cron"
               }
             }
-          }
+          },
+          "x-epack-topic": "network_security",
+          "x-epack-source": "https://modal.com/docs/guide/apps"
         }
-      }
+      },
+      "x-epack-topic": "network_security",
+      "x-epack-source": "https://modal.com/docs/guide/apps"
     }
   }
 }
