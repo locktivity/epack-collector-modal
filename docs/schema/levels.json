@@ -1,0 +1,17 @@
+{
+  "trust": {
+    "question": "Do they pass?",
+    "summary": "Counts of members by role, sign-in method, and inactivity, and of environments, service users, secrets, proxy auth tokens, apps, and web endpoints, with the workspace name and no IDs, emails, or names. The access posture holds flags and percentages for SSO coverage, inactive members, admins, and machine credentials.",
+    "access": ["Manager"]
+  },
+  "audit": {
+    "question": "Where is the gap?",
+    "summary": "Adds the workspace ID and the rows behind each count: members with name, email, role, sign-in, and last activity, environments with who holds a role in each, and each service user, secret, proxy auth token, and app. The access posture adds the count behind each percentage.",
+    "access": []
+  },
+  "internal": {
+    "question": "Who or what specifically?",
+    "summary": "The same as audit.",
+    "access": []
+  }
+}

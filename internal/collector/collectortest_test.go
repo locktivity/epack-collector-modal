@@ -54,7 +54,6 @@ func TestCollectorKit(t *testing.T) {
 		Config:      map[string]any{"level": "internal"},
 		Secrets:     kitSecrets(),
 		Clock:       kitNow,
-		FieldFaults: true,
 		Populations: []collectortest.Population{
 			{Operation: modal.OpListServiceUsers, List: "/serviceUsers", Reason: "Only the Team and Enterprise plans have service users, as docs/overview.md says; the sandbox recording, a Starter workspace, lists none."},
 			{Operation: modal.OpListProxyTokens, List: "/tokens", Reason: "A workspace has no proxy auth tokens until one is created in its settings or with the CLI: https://modal.com/docs/guide/webhook-proxy-auth"},
