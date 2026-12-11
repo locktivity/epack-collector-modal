@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## v0.2.6
+
+- The collector is built on Go 1.27.5.
+- The collector is built with Go 1.27.5, which fixes GO-2026-7038 in encoding/json and GO-2026-7049, GO-2026-7051 and GO-2026-7052 in net/http.
+
 ## v0.2.5
 
 - The collector is built on epack v0.14.1, Go 1.27.4 and Modal's Go client v0.12.0, and `make check` runs what CI runs.
