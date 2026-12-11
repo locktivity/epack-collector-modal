@@ -5,7 +5,7 @@ go 1.27.0
 toolchain go1.27.5
 
 require (
-	github.com/locktivity/epack v0.14.2
+	github.com/locktivity/epack v0.14.3
 	github.com/modal-labs/modal-client/go v0.12.0
 	google.golang.org/protobuf v1.36.12
 )
