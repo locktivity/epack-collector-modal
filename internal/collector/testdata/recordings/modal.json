@@ -1,6 +1,6 @@
 {
   "name": "modal",
-  "recorded_at": "2026-12-01T06:28:20Z",
+  "recorded_at": "2027-01-01T06:21:50Z",
   "collector": "modal",
   "collector_version": "record",
   "config": {
@@ -59,7 +59,7 @@
             "email": "manager@example.com",
             "identityProviderType": "IDENTITY_PROVIDER_TYPE_GOOGLE_OAUTH",
             "joinedAt": 1792693160.513733,
-            "lastActiveAt": 1796106500.819296,
+            "lastActiveAt": 1798784510.692994,
             "memberDisplayname": "kit-person-1",
             "memberId": "me-kit0000000000000000006",
             "memberRole": "MEMBER_ROLE_MANAGER",
@@ -92,21 +92,27 @@
       "body": {
         "items": [
           {
+            "canManage": true,
             "createdAt": 1792690717.573259,
+            "createdBy": "",
             "default": true,
             "effectiveRole": "ENVIRONMENT_ROLE_CONTRIBUTOR",
             "environmentId": "en-kit0000000000000000009",
             "name": "main"
           },
           {
+            "canManage": true,
             "createdAt": 1792693203.051357,
+            "createdBy": "",
             "effectiveRole": "ENVIRONMENT_ROLE_CONTRIBUTOR",
             "environmentId": "en-kit0000000000000000010",
             "name": "dev",
             "webhookSuffix": "dev"
           },
           {
+            "canManage": true,
             "createdAt": 1792693209.645242,
+            "createdBy": "",
             "effectiveRole": "ENVIRONMENT_ROLE_CONTRIBUTOR",
             "environmentId": "en-kit0000000000000000011",
             "name": "prod",
@@ -254,7 +260,7 @@
           {
             "createdAt": 1792693221.234343,
             "label": "db-credentials",
-            "lastUsedAt": 1796101202.761263,
+            "lastUsedAt": 1798779604.749942,
             "metadata": {
               "creationInfo": {
                 "createdAt": 1792693221.234343,
@@ -264,6 +270,7 @@
               "keys": [
                 "DB_PASSWORD"
               ],
+              "lastUsedAt": 1798779604.749942,
               "name": "db-credentials"
             },
             "secretId": "st-kit0000000000000000015"
